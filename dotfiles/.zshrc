@@ -39,7 +39,6 @@ alias t='tree'
 alias bat='batcat'
 alias n="nvim -c 'lua require(\"telescope.builtin\").find_files()'"
 alias editnvim='cd ~/.config/nvim && n'
-alias mapesc='setxkbmap -option "caps:escape_shifted_capslock"'
 alias cdf='cd "$(find . -type d | fzf)"'
 alias cdfh='cd "$(find ~ -type d \( -path "*/.*" -o -name "node_modules" -o -name "software" \) -prune -o -type d -print | fzf)"'
 alias codef='code "$(find . type d | fzf)"'
@@ -55,6 +54,14 @@ alias tscw='tsc --outDir build --target es2015 --noEmitOnError --watch '
 alias empty='cat ~/Documents/invisiblechar.txt | xclip -selection clipboard'
 alias g='git status'
 alias gl='git log --oneline'
+
+# Doesn't work for Wayland
+# alias mapesc='setxkbmap -option "caps:escape_shifted_capslock"'
+
+# Works for Wayland
+alias mapesc='gsettings set org.gnome.desktop.input-sources xkb-options "['\''caps:escape_shifted_capslock'\'']"'
+alias unmapesc='gsettings reset org.gnome.desktop.input-sources xkb-options'
+
 
 tmux-sessionizer-widget() {
   BUFFER="$(tmux-sessionizer)"
@@ -86,7 +93,7 @@ bindkey '^@' autosuggest-accept
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-PATH="$PATH:$HOME/.local/nvim-linux-x86_64/bin:$HOME/setup:$HOME/.local/scripts"
+PATH="$PATH:/opt/nvim-linux-x86_64/bin:$HOME/setup:$HOME/.local/scripts"
 
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)

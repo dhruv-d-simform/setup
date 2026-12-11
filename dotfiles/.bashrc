@@ -100,7 +100,6 @@ alias t='tree'
 alias bat='batcat'
 alias n="nvim -c 'lua require(\"telescope.builtin\").find_files()'"
 alias editnvim='cd ~/.config/nvim && n'
-alias mapesc='setxkbmap -option "caps:escape_shifted_capslock"'
 alias cdf='cd "$(find . -type d | fzf)"'
 alias cdfh='cd "$(find ~ -type d \( -path "*/.*" -o -name "node_modules" -o -name "software" \) -prune -o -type d -print | fzf)"'
 alias codef='code "$(find . type d | fzf)"'
@@ -116,6 +115,14 @@ alias tscw='tsc --outDir build --target es2015 --noEmitOnError --watch '
 alias empty='cat ~/Documents/invisiblechar.txt | xclip -selection clipboard'
 alias g='git status'
 alias gl='git log --oneline'
+
+# Doesn't work for Wayland
+# alias mapesc='setxkbmap -option "caps:escape_shifted_capslock"'
+
+# Works for Wayland
+alias mapesc='gsettings set org.gnome.desktop.input-sources xkb-options "['\''caps:escape_shifted_capslock'\'']"'
+alias unmapesc='gsettings reset org.gnome.desktop.input-sources xkb-options'
+
 
 bind -x '"\C-f": tmux-sessionizer'
 bind -x '"\C-o": code -r .'
@@ -153,10 +160,9 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-export PATH="$PATH:~/.local/nvim-linux-x86_64/bin:$HOME/setup:$HOME/.local/scripts"
+export PATH="$PATH:/opt/nvim-linux-x86_64/bin:$HOME/setup:$HOME/.local/scripts"
 
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 
 export LANG=en_IN.UTF-8
 
-. "$HOME/.local/bin/env"

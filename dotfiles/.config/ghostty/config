@@ -1,0 +1,14 @@
+# window-decoration = none
+background = #1a1b26
+
+mouse-hide-while-typing = true
+
+maximize = true
+
+window-padding-x = 8
+window-padding-y = 8
+
+window-width = 140
+window-height = 40
+
+command = /bin/bash -l -i -c "exec zsh"
